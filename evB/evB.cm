@@ -9,7 +9,7 @@ RF       yes
 CONS     yes
 MAP      yes
 DATE     Mon Jan  5 14:26:01 2026
-COM      [1] /home/nawrocke/src/infernal-1.1.5/src/cmbuild -F --ere 0.8 --p7ml --hand --fraggiven -n evB --Egcmult 1.88979 evB.cm evB.stk
+COM      [1] cmbuild -F --ere 0.8 --p7ml --hand --fraggiven -n evB --Egcmult 1.88979 evB.cm evB.stk
 PBEGIN   0.05
 PEND     0.05
 WBETA    1e-07
@@ -30189,8 +30189,8 @@ CONS  yes
 CS    yes
 MAP   no
 DATE  Mon Jan  5 14:26:15 2026
-COM   [1] /home/nawrocke/src/infernal-1.1.5/src/cmbuild -F --ere 0.8 --p7ml --hand --fraggiven -n evB --Egcmult 1.88979 evB.cm evB.stk
-COM   [2] /home/nawrocke/src/infernal-1.1.5/src/cmbuild -F --ere 0.8 --p7ml --hand --fraggiven -n evB --Egcmult 1.88979 evB.cm evB.stk
+COM   [1] cmbuild -F --ere 0.8 --p7ml --hand --fraggiven -n evB --Egcmult 1.88979 evB.cm evB.stk
+COM   [2] cmbuild -F --ere 0.8 --p7ml --hand --fraggiven -n evB --Egcmult 1.88979 evB.cm evB.stk
 NSEQ  89
 EFFN  3.158783
 CKSUM 2641587141
