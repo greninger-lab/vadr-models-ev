@@ -1,4 +1,4 @@
-MODEL evC blastdb:"evC.vadr.protein.fa" cmfile:"evC.vadr.cm" length:"7504"
+MODEL evC blastdb:"evC.vadr.protein.fa" cmfile:"evC.cm" group:":FILE:evC.stk" subgroup:":FILE:evC.stk" length:"7504"
 FEATURE evC type:"gene" coords:"746..7375:+" parent_idx_str:"GBNULL" gene:"POLY"
 FEATURE evC type:"CDS" coords:"746..7375:+" parent_idx_str:"GBNULL" gene:"POLY" product:"polyprotein" fst_exc:"6329..6364:+"
 FEATURE evC type:"mat_peptide" coords:"746..952:+" parent_idx_str:"1" gene:"POLY" product:"capsid protein VP4"
