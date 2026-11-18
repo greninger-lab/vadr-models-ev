@@ -14,7 +14,12 @@
 
 Steps for using VADR for EV annotation:
 
-1. Update: requires new version of VADR.
+1. Download and install VADR version 1.7.1 or later (1.7.3
+   recommended), following the instructions on this
+   [page](https://github.com/ncbi/vadr/tree/master). Earlier versions,
+   including 1.6.4 and 1.7, reject the evA model file, do not support
+   the serotype classification used by these models, and do not have
+   the `--r_file` option used in step 4.
  
 2. Clone the latest EV VADR model library from this repository. <!-- (current release v1.0)<br/>-->
    `git clone git@github.com:greninger-lab/vadr-models-ev.git`<br/>
