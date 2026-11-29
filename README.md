@@ -70,6 +70,24 @@ v-annotate.pl -r --r_file <ev-models-dir-path>/<ev-key>.rpn.fa --mkey <ev-key> -
   artifactual) and extending the polyA tail from 39 As to 61 As so the model
   length for the polyA tail could match that of evB, evC and evD.
 
+* For evA: the model was changed at the VP1/2A junction so that serotypes
+  with extra codons at the VP1 C-terminus (coxsackievirus A6, A4 and A10)
+  are annotated correctly, including records that contain only the VP1
+  gene. Previously many such records failed with a frameshift in the
+  polyprotein CDS and an unexpected VP1 length. The model now has 42
+  additional positions at the end of VP1: model positions up to 3330 are
+  unchanged, every model position from 3331 on is shifted by 42 relative
+  to the previous evA model, and the model length is 7513 (previously
+  7471).
+
+* For evA: for most serotypes (for example coxsackievirus A16, A10 and
+  A4, and enterovirus A71), a record that contains only a complete VP1
+  gene is annotated with a 3' partial VP1 (for example `1 >891` for the
+  VP1 mat_peptide), even though the VP1 gene is complete. This is
+  expected and is not an error in the sequence; the VP1 coordinates are
+  correct. Records that extend into 2A, including complete genomes, are
+  annotated with a complete VP1.
+
 ---
 
 ## <a name="docs"> Additional VADR documentation
