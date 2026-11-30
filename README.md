@@ -88,6 +88,22 @@ v-annotate.pl -r --r_file <ev-models-dir-path>/<ev-key>.rpn.fa --mkey <ev-key> -
   correct. Records that extend into 2A, including complete genomes, are
   annotated with a complete VP1.
 
+* For evB: five echovirus E3 complete genomes were added to the model's
+  alignment so that E3 records that contain only the VP1 gene are
+  annotated correctly. Previously some such records failed with a
+  frameshift in the polyprotein CDS, and most of the others were
+  annotated with a 3' partial VP1 even though the VP1 gene is complete.
+  Model coordinates and the model length (7562) are unchanged.
+
+* For evB: for several types (for example coxsackievirus B2 and B5 and
+  echovirus E6), a record that contains only a complete VP1 gene, ending
+  at the VP1/2A cleavage site with no 2A sequence, is annotated with a
+  3' partial VP1 (for example `1 >849` for the VP1 mat_peptide), even
+  though the VP1 gene is complete. This is expected and is not an error
+  in the sequence; the VP1 coordinates are correct. Complete genomes and
+  other records that extend well into 2A are annotated with a complete
+  VP1.
+
 ---
 
 ## <a name="docs"> Additional VADR documentation
