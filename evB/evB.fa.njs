@@ -6,7 +6,7 @@
   "description": "evB.fa",
   "number-of-letters": 7562,
   "number-of-sequences": 1,
-  "last-updated": "2026-11-30T10:42:00",
+  "last-updated": "2026-12-04T16:33:00",
   "number-of-volumes": 1,
   "bytes-total": 38954,
   "bytes-to-cache": 1996,
