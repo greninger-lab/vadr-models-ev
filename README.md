@@ -14,7 +14,12 @@
 
 Steps for using VADR for EV annotation:
 
-1. Update: requires new version of VADR.
+1. Download and install VADR version 1.7.1 or later (1.7.3
+   recommended), following the instructions on this
+   [page](https://github.com/ncbi/vadr/tree/master). Earlier versions,
+   including 1.6.4 and 1.7, reject the evA model file, do not support
+   the serotype classification used by these models, and do not have
+   the `--r_file` option used in step 4.
  
 2. Clone the latest EV VADR model library from this repository. <!-- (current release v1.0)<br/>-->
    `git clone git@github.com:greninger-lab/vadr-models-ev.git`<br/>
@@ -43,6 +48,20 @@ $VADRSCRIPTSDIR/miniscripts/fasta-trim-terminal-ambigs.pl --minlen 50 --maxlen 8
 v-annotate.pl -r --r_file <ev-models-dir-path>/<ev-key>.rpn.fa --mkey <ev-key> --mdir <ev-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
 ```
 
+   Notes on the results:
+   * Each species has its own model library, and VADR does not check
+     that a sequence belongs to the species you chose: short sequences
+     of another species often pass. Choose \<ev-key\> from your own
+     species assignment, for example by BLAST against reference genomes.
+   * The serotype (the subgroup in the output) is taken from the most
+     similar typed sequence in the model's classification alignment
+     (`<ev-key>.stk`), compared over VP1. For a sequence that does not
+     cover enough of VP1 (for example a VP4/VP2 or 5' UTR amplicon),
+     VADR compares over the region the sequence does cover and reports
+     the ALT_REGION_CLASSIFICATION_NN alert. Serotypes reported with
+     that alert, especially together with INDEFINITE_CLASSIFICATION_NN,
+     are less reliable.
+
 5. After running the `v-annotate.pl` command in step 4, there will be a number of files
    generated in the `<output-directory-to-create>`. Among these files, there are 5-column
    tab-delimited feature table files that end with the suffix `.tbl`. There is a separate
@@ -64,6 +83,40 @@ v-annotate.pl -r --r_file <ev-models-dir-path>/<ev-key>.rpn.fa --mkey <ev-key> -
   were dissimilar from all other model genomes, and so were considered possibly
   artifactual) and extending the polyA tail from 39 As to 61 As so the model
   length for the polyA tail could match that of evB, evC and evD.
+
+* For evA: the model was changed at the VP1/2A junction so that serotypes
+  with extra codons at the VP1 C-terminus (coxsackievirus A6, A4 and A10)
+  align correctly, including records that contain only the VP1 gene.
+  Previously many such records failed with a frameshift in the
+  polyprotein CDS and an unexpected VP1 length. The model now has 42
+  additional positions at the end of VP1: model positions up to 3330 are
+  unchanged, every model position from 3331 on is shifted by 42 relative
+  to the previous evA model, and the model length is 7513 (previously
+  7471).
+
+* For evA: for most serotypes (for example coxsackievirus A16, A10 and
+  A4, and enterovirus A71), a record that contains only a complete VP1
+  gene is annotated with a 3' partial VP1 (for example `1 >891` for the
+  VP1 mat_peptide), even though the VP1 gene is complete. This is
+  expected and is not an error in the sequence; the VP1 coordinates are
+  correct. Complete genomes and other records that extend well into 2A
+  are annotated with a complete VP1.
+
+* For evB: five echovirus E3 complete genomes were added to the model's
+  alignment so that E3 records that contain only the VP1 gene are
+  annotated correctly. Previously some such records failed with a
+  frameshift in the polyprotein CDS, and most of the others were
+  annotated with a 3' partial VP1 even though the VP1 gene is complete.
+  Model coordinates and the model length (7562) are unchanged.
+
+* For evB: for several types (for example coxsackievirus B2 and B5 and
+  echovirus E6), a record that contains only a complete VP1 gene, ending
+  at the VP1/2A cleavage site with no 2A sequence, is annotated with a
+  3' partial VP1 (for example `1 >849` for the VP1 mat_peptide), even
+  though the VP1 gene is complete. This is expected and is not an error
+  in the sequence; the VP1 coordinates are correct. Complete genomes and
+  other records that extend well into 2A are annotated with a complete
+  VP1.
 
 ---
 
