@@ -109,6 +109,17 @@ v-annotate.pl -r --r_file <ev-models-dir-path>/<ev-key>.rpn.fa --mkey <ev-key> -
   annotated with a 3' partial VP1 even though the VP1 gene is complete.
   Model coordinates and the model length (7562) are unchanged.
 
+* For evB: two swine vesicular disease virus (SVDV) complete genomes
+  were added to the model's alignment with the subgroup `CV-B5-SVDV`, so
+  that SVDV records are reported as `CV-B5-SVDV` instead of `CV-B5`.
+  SVDV is a variant of coxsackievirus B5, and it is the same enterovirus
+  type as CV-B5 under the standard criterion of less than 25% nucleotide
+  divergence in VP1 (SVDV VP1 is 78-81% identical to the CV-B5 sequences
+  in the alignment). `CV-B5-SVDV` is a convenience label for curators,
+  and it is not ICTV controlled vocabulary, unlike every other subgroup
+  in these models. It may change in a future release. Model coordinates
+  and the model length (7562) are unchanged.
+
 * For evB: for several types (for example coxsackievirus B2 and B5 and
   echovirus E6), a record that contains only a complete VP1 gene, ending
   at the VP1/2A cleavage site with no 2A sequence, is annotated with a
