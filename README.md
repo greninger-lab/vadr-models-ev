@@ -14,12 +14,13 @@
 
 Steps for using VADR for EV annotation:
 
-1. Download and install VADR version 1.7.1 or later (1.7.3
-   recommended), following the instructions on this
-   [page](https://github.com/ncbi/vadr/tree/master). Earlier versions,
-   including 1.6.4 and 1.7, reject the evA model file, do not support
-   the serotype classification used by these models, and do not have
-   the `--r_file` option used in step 4.
+1. Download and install VADR version 1.8 or later, following the
+   instructions on this
+   [page](https://github.com/ncbi/vadr/tree/master). Earlier versions
+   do not have the `--ncf` option used in step 4. Versions before
+   1.7.1, including 1.6.4 and 1.7, also reject the evA model file, do
+   not support the serotype classification used by these models, and
+   do not have the `--r_file` option.
  
 2. Clone the latest EV VADR model library from this repository. <!-- (current release v1.0)<br/>-->
    `git clone git@github.com:greninger-lab/vadr-models-ev.git`<br/>
@@ -45,8 +46,17 @@ $VADRSCRIPTSDIR/miniscripts/fasta-trim-terminal-ambigs.pl --minlen 50 --maxlen 8
    must indicate the EV species evA, evB, evC or evD as \<ev-key\>.
 
 ```
-v-annotate.pl -r --r_file <ev-models-dir-path>/<ev-key>.rpn.fa --mkey <ev-key> --mdir <ev-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
+v-annotate.pl -r --r_file <ev-models-dir-path>/<ev-key>.rpn.fa --ncf drop --mkey <ev-key> --mdir <ev-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
 ```
+
+   `--ncf drop` sets the policy for non-coding features (in these models the
+   5' and 3' UTRs) that have a fatal alert: the feature is dropped from the
+   output instead of the sequence failing. The default is `fail`, under which
+   a complete genome whose UTR ends are incomplete or divergent fails on a
+   LOW_FEATURE_SIMILARITY_START or LOW_FEATURE_SIMILARITY_END alert in a UTR
+   even though its coding regions annotate correctly. This matters most for
+   enterovirus B: without `--ncf drop`, 27 of the 62 complete enterovirus B
+   genomes in a recent 12-month sample of GenBank fail this way.
 
    Notes on the results:
    * Each species has its own model library, and VADR does not check
